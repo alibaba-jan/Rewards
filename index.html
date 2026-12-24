@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Watch and Earn</title>
+<meta name="claude:search" content="A watch-to-earn rewards page with a wallet. Visitors watch videos, wait for a timer, and each video adds rupees to their balance. They can press Withdraw at any time to get a withdrawal code and open a Google Form to cash out. Colorful purple and pink design with light and dark themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#fdf7ff;--fg:#201a2e;--muted:#6b5f80;--line:#eadcf7;--card:#ffffff;--accent:#7c3aed;--accent-fg:#ffffff;--warn:#b45309;--a2:#ec4899;--a3:#f59e0b;--a4:#06b6d4;--money:#16a34a;--grad:linear-gradient(135deg,#7c3aed,#ec4899);
+--font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150f24;--fg:#f3eefc;--muted:#b0a3c9;--line:#33264f;--card:#1f1635;--accent:#a78bfa;--accent-fg:#ffffff;--warn:#fbbf24;--a2:#f472b6;--a3:#fbbf24;--a4:#22d3ee;--money:#4ade80;--grad:linear-gradient(135deg,#8b5cf6,#ec4899);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150f24;--fg:#f3eefc;--muted:#b0a3c9;--line:#33264f;--card:#1f1635;--accent:#a78bfa;--accent-fg:#ffffff;--warn:#fbbf24;--a2:#f472b6;--a3:#fbbf24;--a4:#22d3ee;--money:#4ade80;--grad:linear-gradient(135deg,#8b5cf6,#ec4899);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(60rem 30rem at 100% -5%,color-mix(in srgb,var(--a2) 16%,transparent),transparent),radial-gradient(50rem 28rem at 0% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent),var(--bg);background-attachment:fixed;color:var(--fg);font-family:var(--font);font-size:1rem;line-height:1.6}
+.wrap{max-width:38rem;margin:0 auto;padding:2rem 1.2rem 4rem}
+h1{font-size:clamp(2rem,7vw,2.8rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 .6rem;padding-bottom:.08em;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.15rem;margin:2.2rem 0 .7rem;color:var(--accent);font-weight:700}
+h3{margin:0 0 .2rem;font-size:1.05rem}
+p{margin:0 0 1rem}
+.muted{color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.8rem;font-weight:700}
+.link{background:none;border:0;font:inherit;font-weight:500;color:var(--muted);cursor:pointer;padding:.2rem 0;text-decoration:underline}
+.wallet{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:1rem 1.1rem;margin:1.4rem 0 .5rem;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 12%,transparent)}
+.wallet strong{display:block;font-size:2.2rem;line-height:1.1;font-weight:800;color:var(--money)}
+.wallet .pts strong{font-size:1.6rem;color:var(--a2)}
+.bar{height:.6rem;background:var(--line);border-radius:1rem;overflow:hidden;margin-top:1rem}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a3),var(--a2),var(--accent));transition:width .4s}
+.goal{margin:.6rem 0 0;font-size:.95rem}
+ol.steps{padding-left:1.3rem;margin:0}
+ol.steps li{margin-bottom:.5rem}
+ol.steps li::marker{color:var(--a2);font-weight:700}
+.task{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--a2);border-radius:.7rem;padding:1.1rem 1.1rem 1rem;margin-bottom:.9rem;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 10%,transparent)}
+#tasks .task:nth-child(3n+1){border-top-color:var(--a3)}
+#tasks .task:nth-child(3n+2){border-top-color:var(--a4)}
+#tasks .task:nth-child(3n+3){border-top-color:var(--a2)}
+.task .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.8rem}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--fg);padding:.6rem 1.1rem;border-radius:.5rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.status{font-size:.92rem;color:var(--muted)}
+.done{color:var(--money);font-weight:700}
+.field{margin:.9rem 0}
+.field>span{display:block;font-size:.95rem;margin-bottom:.2rem}
+.hist{margin:.4rem 0 0;padding:0;list-style:none;font-size:.92rem;color:var(--muted)}
+.hist li{padding:.25rem 0;border-bottom:1px solid var(--line)}
+.note{border-left:3px solid var(--warn);padding:.2rem 0 .2rem .9rem;color:var(--muted);font-size:.93rem;margin-top:2.5rem}
+.btn:focus-visible,.link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body.cm .wrap>*:not(.top):not(#wpage):not(#resetp):not(.note){display:none}
+#lock{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem;padding-top:calc(1.5rem + env(safe-area-inset-top,0px));padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))}
+#lock[hidden],#lock [hidden],#wpage [hidden]{display:none}
+#lock h2{margin:0 0 .3rem}
+#lock .big{font-size:1.7rem;font-weight:800;margin:.5rem 0 1rem}
+#toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:.6rem 1rem;border-radius:.5rem;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Ali Baba Video Rewards</span></div>
+<h1>Watch videos. Earn rupees.</h1>
+<p class="muted">Watch each video all the way through. Every video adds rupees to your balance, and you can withdraw your balance any time.</p>
+
+<div class="wallet" aria-live="polite">
+<div><span class="muted">Your balance</span><strong id="cash">Rs 0</strong></div>
+<div class="pts"><span class="muted">Points</span><strong id="pts">0</strong></div>
+<button class="btn primary" id="wd" type="button">Withdraw</button>
+</div>
+<p class="status" id="wdnote"></p>
+<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="fill"></i></div>
+<p class="goal muted" id="goalTxt"></p>
+
+<h2>Watch this first</h2>
+<video id="guidevid" controls playsinline preload="metadata" aria-label="How to use this site" style="display:block;width:100%;max-width:20rem;margin:0 auto 1rem;border-radius:.7rem;background:#000;box-shadow:0 6px 18px rgba(124,58,237,.25)" src="/_blob/e57cb7c151541957285f05ac09ec8d04"></video>
+
+<h2>How it works</h2>
+<ol class="steps">
+<li>Press <b>Watch video</b> on a task. The video opens on YouTube in a new tab.</li>
+<li>Watch the whole video without skipping ahead.</li>
+<li>Come back here. When the timer reaches zero, press <b>Claim point</b>. The reward is added to your balance.</li>
+<li>Press <b>Withdraw</b> whenever you like. You will get a withdrawal code and a form where you enter your name and your JazzCash or EasyPaisa account number.</li>
+</ol>
+
+<h2>Videos</h2>
+<div id="tasks"></div>
+
+<section id="wpage" class="task" hidden>
+<h2 style="margin-top:0">Withdraw</h2>
+<div id="wa">
+<p>Your balance: <b id="wbal" style="color:var(--money)"></b></p>
+<p class="status">When you confirm, a withdrawal code is created for this amount and your balance goes back to Rs 0.</p>
+<button class="btn primary" id="wconf" type="button">Confirm withdrawal</button>
+</div>
+<div id="wb" hidden>
+<p class="done">Withdrawal requested: <span id="wamt"></span></p>
+<ol class="steps">
+<li>Copy your <b>withdrawal code</b> below.</li>
+<li>Press <b>Open form</b>.</li>
+<li>In the form, enter your name, JazzCash or EasyPaisa, your account number and the code, then submit.</li>
+<li>After your details are checked, the money will be sent to your account.</li>
+</ol>
+<div class="field"><span>Your withdrawal code</span><div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap"><strong id="mycode" style="font-size:1.4rem;letter-spacing:.05em;color:var(--a2)"></strong><button class="btn" id="cp" type="button">Copy code</button></div></div>
+<a class="btn primary" id="formbtn" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/forms/d/e/1FAIpQLSf2562NCqpt_NQlqPAINZnw6SpanjaMkjL3bycBEb9dMbFJfw/viewform">Open form</a>
+<p class="status" style="margin-top:.8rem">Write only your account number. Never share your PIN or password with anyone.</p>
+</div>
+<div id="wh" hidden style="margin-top:1.4rem"><h3>Your earlier requests</h3><ul class="hist" id="wlist"></ul></div>
+<p style="margin:1.4rem 0 0"><button class="link" id="wback" type="button">Back to videos</button></p>
+</section>
+
+<p class="note">Withdrawals are paid only after your code and account details are checked. Anyone who tries to cheat will not receive money.</p>
+<p id="resetp"><button class="link" id="reset" type="button">Reset my points</button></p>
+</div>
+
+<div id="lock" hidden role="alertdialog" aria-labelledby="lt"><h2 id="lt"></h2><p id="lm"></p><p class="big" id="lc"></p><p class="status" id="ln">This page stays locked until the video is complete.</p><button class="btn primary" id="lb" type="button" hidden>Claim point</button></div>
+<div id="toast" role="status"></div>
+<script>
+/* EDIT HERE: each entry is [YouTube video ID, title, length in seconds]. Shorts earn Rs 10, long videos earn Rs 20. */
+var MIN_WITHDRAW=10;
+var SHORTS=[
+["XQ5O4Cz13YA","Kia Tum bhi? Yeh 3 signs aap mein hain?",68],
+["JU0nrwwmbuk","Ultimate solution to reset your focus | Mind Unwired",71],
+["fDK9ktzD7M4","Why You Feel Exhausted Doing Nothing All Day",62],
+["Mcth6rM0cqY","Khan's Government Collapse | Qissa Go",56],
+["aCavbrZ83yg","The Silent Glow-Up | QissaGo",55],
+["ui069uTPT0M","Your Hard Work Is Never Wasted",39],
+["Hp3M8HK02lo","The Cage we don't think about",65],
+["BpqxyaOXvFA","Bap Ki Khamosh Qurbani",61],
+["6SYvFM3gxF8","Sakhawat Aur Aqalmandi Ka Be-Misaal Waqia | True Islamic Story",66],
+["AMWX98Jngts","Sooraj Ko Poojne Wali Malika Aur Hazrat Sulaiman (AS) Ka Khat | True Islamic Story",60],
+["Ei4uUbO7Fvo","Khalifa Ke Khilaf Adalat Ka Faisla Aur Yahoodi Musalman Ho Gaya 😱 | Hazrat Ali (RA)",70],
+["tMaxcvFTir0","Jab Hazrat Umar Farooq (RA) Ro Pare 😭 | True Islamic History Story",57],
+["H6zyAes2xDI","Video achi lagey to Comment mein Mashallah Likhdein | QissaGo",42],
+["P43A9HfHu8w","Log Kya Sochenge? 🤔 Nobody Actually Cares! | Qissago",48],
+["QFCrnr-MV0g","پاکستان کا نقشہ بدلنے والا ہے؟ 12 نئے صوبوں کی حقیقت!",55],
+["Nfwj5xN9aNU","stay expensive | QissaGourdu",54],
+["EIybkknaNCU","Airhostess k sath prank | Qissa Go",37],
+["Cl3BcAWrvCA","Democracy in Islam | Qissa Go Urdu",70],
+["LiNCD_MFRTk","مطلبی لوگوں کی 4 بڑی نشانیاں | Matlabi Log | Qissa Go Shor",51],
+["77zXBllwmIA","They want new leader | Qissago",26],
+["fNNF_terRp4","Puri Video Dekhne k Liye Channel Visit karein | Qissa Go",22],
+["vRjCL11BuM4","بچپن کی کہانیاں | Qissa Go",26],
+["z09xkgBbHhE","The Scary Truth About A Tired Brain! 🛑 QissaGo",40]
+];
+var LONGS=[
+["BgPRb9LAP3I","How Imran Khan Lost Power: The Full Story Behind Pakistan's 2022 Political Crisis",267],
+["e0QiBgvBYpM","Aap Ka Phone Aap Ke Dimagh Ko Kaise Hijack Karta Hai? | QissaGourdu",268],
+["hVmDzLJd0GY","Zehni Ghulami | Psychology of Mental Slavery & Azad Soch | Qissa Go",220]
+];
+var VIDEOS=[];
+SHORTS.forEach(function(x,i){VIDEOS.push({id:i<2?"v"+(i+1):"s"+(i+1),kind:"short",title:x[1],url:"https://youtube.com/shorts/"+x[0],seconds:x[2],rs:10})});
+LONGS.forEach(function(x,i){VIDEOS.push({id:i===0?"v3":"l"+(i+1),kind:"long",title:x[1],url:"https://youtu.be/"+x[0],seconds:x[2],rs:20})});
+var KEY="watch-earn-v1", mem={started:{},claimed:{},requests:[]};
+function load(){try{var r=localStorage.getItem(KEY);if(r)mem=JSON.parse(r)}catch(e){}if(!mem.requests)mem.requests=[];if(!mem.started)mem.started={};if(!mem.claimed)mem.claimed={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function toast(t){var el=$("toast");el.textContent=t;el.className="show";setTimeout(function(){el.className=""},2200)}
+function fmt(s){var m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x}
+function rs(n){return "Rs "+n}
+function points(){return Object.keys(mem.claimed).length}
+function earned(){var t=0;VIDEOS.forEach(function(v){if(mem.claimed[v.id])t+=v.rs});return t}
+function withdrawn(){var t=0;mem.requests.forEach(function(r){t+=r.amount});return t}
+function balance(){return earned()-withdrawn()}
+var lastView=null;
+function render(){
+var p=points(),bal=balance(),done=0;
+VIDEOS.forEach(function(v){if(mem.claimed[v.id])done++});
+var pct=VIDEOS.length?Math.round(done/VIDEOS.length*100):0;
+$("pts").textContent=p;
+$("cash").textContent=rs(bal);
+$("fill").style.width=pct+"%";
+$("bar").setAttribute("aria-valuenow",pct);
+$("goalTxt").textContent=done>=VIDEOS.length?"All videos completed":done+" of "+VIDEOS.length+" videos completed";
+$("wd").disabled=bal<MIN_WITHDRAW;
+$("wdnote").textContent=bal<MIN_WITHDRAW?"Minimum withdrawal: "+rs(MIN_WITHDRAW):"";
+var w=mem.view==="w";
+document.body.classList.toggle("cm",w);
+$("wpage").hidden=!w;
+if(w){
+var cur=mem.cur;
+$("wa").hidden=!!cur;$("wb").hidden=!cur;
+$("wbal").textContent=rs(bal);
+if(cur){$("mycode").textContent=cur.code;$("wamt").textContent=rs(cur.amount)}
+var old=mem.requests.filter(function(r){return !cur||r.code!==cur.code}).reverse();
+var ul=$("wlist");ul.innerHTML="";
+old.forEach(function(r){var li=document.createElement("li");li.textContent=r.code+"  •  "+rs(r.amount);ul.appendChild(li)});
+$("wh").hidden=!old.length;
+}
+if(lastView!==w){window.scrollTo(0,0);lastView=w}
+var box=$("tasks");box.innerHTML="";
+VIDEOS.forEach(function(v){
+var d=document.createElement("div");d.className="task";
+var h=document.createElement("h3");h.dir="auto";h.textContent=v.title;
+var len=document.createElement("div");len.className="status";len.textContent=(v.kind==="long"?"Long video":"Short")+"  •  Length: "+fmt(v.seconds)+"  •  Reward: "+rs(v.rs);
+var row=document.createElement("div");row.className="row";
+d.appendChild(h);d.appendChild(len);d.appendChild(row);
+if(mem.claimed[v.id]){var ok=document.createElement("span");ok.className="done";ok.textContent="Completed  •  +"+rs(v.rs);row.appendChild(ok)}
+else{
+var a=document.createElement("a");a.className="btn primary";a.href=v.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Watch video";
+a.addEventListener("click",function(){if(!mem.started[v.id]){mem.started[v.id]=Date.now();save();setTimeout(render,0)}});
+var c=document.createElement("button");c.className="btn primary";c.type="button";c.textContent="Claim point";c.disabled=true;
+var st=document.createElement("span");st.className="status";
+c.addEventListener("click",function(){var left=v.seconds-Math.floor((Date.now()-mem.started[v.id])/1000);if(!mem.started[v.id]||left>0)return;mem.claimed[v.id]=Date.now();save();render();toast("+1 point  •  +"+rs(v.rs))});
+if(!mem.started[v.id])row.appendChild(a);row.appendChild(c);row.appendChild(st);
+v._c=c;v._st=st;
+}
+box.appendChild(d);
+});
+tick();
+}
+function tick(){
+VIDEOS.forEach(function(v){
+if(!v._c||mem.claimed[v.id])return;
+if(!mem.started[v.id]){v._st.textContent="Watch the video first.";v._c.disabled=true;return}
+var left=v.seconds-Math.floor((Date.now()-mem.started[v.id])/1000);
+if(left>0){v._st.textContent="Watch the full video to earn your reward. Time left: "+fmt(left);v._c.disabled=true}
+else{v._st.textContent="Ready to claim.";v._c.disabled=false}
+});
+}
+function active(){for(var i=0;i<VIDEOS.length;i++){var v=VIDEOS[i];if(mem.started[v.id]&&!mem.claimed[v.id])return v}return null}
+function lock(){
+var el=$("lock"),act=active();
+if(!act){el.hidden=true;document.body.style.overflow="";return}
+var left=act.seconds-Math.floor((Date.now()-mem.started[act.id])/1000);
+el.hidden=false;document.body.style.overflow="hidden";
+$("lt").dir="auto";$("lt").textContent=act.title;
+$("lm").textContent=left>0?"Watch the full video to earn your reward.":"Well done! Video complete. You will receive "+rs(act.rs)+".";
+$("lc").textContent=left>0?"Time left: "+fmt(left):"";
+$("ln").hidden=left<=0;
+$("lb").hidden=left>0;
+}
+$("lb").addEventListener("click",function(){
+var act=active();if(!act)return;
+var left=act.seconds-Math.floor((Date.now()-mem.started[act.id])/1000);if(left>0)return;
+mem.claimed[act.id]=Date.now();save();render();lock();toast("+1 point  •  +"+rs(act.rs));
+});
+$("wd").addEventListener("click",function(){if(balance()<MIN_WITHDRAW)return;mem.view="w";mem.cur=null;save();render()});
+$("wconf").addEventListener("click",function(){
+var b=balance();if(b<MIN_WITHDRAW)return;
+var rq={code:"WE-"+Math.random().toString(36).slice(2,8).toUpperCase()+"-"+b,amount:b,t:Date.now()};
+mem.requests.push(rq);mem.cur=rq;save();render();toast("Withdrawal code created");
+});
+$("wback").addEventListener("click",function(){mem.view="";mem.cur=null;save();render()});
+$("cp").addEventListener("click",function(){
+if(!mem.cur)return;var t=mem.cur.code;
+function ok(){toast("Code copied")}
+function fb(){var r=document.createRange();r.selectNodeContents($("mycode"));var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand("copy");ok()}catch(e){toast("Select the code and copy it")}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb()});
+document.addEventListener("visibilitychange",lock);
+$("reset").addEventListener("click",function(){
+var b=this;if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Press again to confirm reset";setTimeout(function(){b.dataset.sure="";b.textContent="Reset my points"},3000);return}
+mem={started:{},claimed:{},requests:[]};save();b.dataset.sure="";b.textContent="Reset my points";render();lock();toast("Points reset")});
+load();render();lock();setInterval(function(){tick();lock()},1000);
+</script>
+</body>
+</html>
